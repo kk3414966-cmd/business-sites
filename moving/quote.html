@@ -55,6 +55,10 @@ const firebaseConfig = { apiKey: 'AIzaSyBwh4mGhuZpw-TrjZnikHc6gBGv8sue2EM', auth
 var APP = document.getElementById('app');
 var CUR = null, DEMO = false, REF = null, DB = null;
 var CURLIM = 15000;
+function fr(lo,hi){ return hi>lo?fm(lo)+' ~ '+Number(hi).toLocaleString('en-US'):fm(lo); }
+function lineQ(l){ var t=String(l.q==null?'':l.q).trim(); return /^\d+$/.test(t)?parseInt(t,10):1; }
+function lineHtml(i){ if(!i.lines||!i.lines.length) return ''; return i.lines.map(function(l){ var k=lineQ(l), hi=l.pHi>l.p?l.pHi:0, lab=esc(l.n)+(String(l.q).trim()==='一式'?'（一式）':(k>1?' × '+k:'')); return '<div class="sp muted" style="gap:8px;width:100%"><span style="flex:1;min-width:0">・'+lab+'</span><span style="white-space:nowrap">'+fr(k*l.p,hi?k*hi:0)+'</span></div>'; }).join(''); }
+function lineText(i){ if(!i.lines||!i.lines.length) return ''; return i.lines.map(function(l){ var k=lineQ(l), hi=l.pHi>l.p?l.pHi:0; return '\n　－'+l.n+(String(l.q).trim()==='一式'?'（一式）':(k>1?' × '+k:''))+'　'+fr(k*l.p,hi?k*hi:0); }).join(''); }
 function $(id){return document.getElementById(id)}
 function fm(v){return 'NT$ '+Number(v).toLocaleString('en-US')}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -83,15 +87,16 @@ function renderCust(){
  var q=CUR;
  if(!q){ APP.innerHTML='<section><h2>客人畫面</h2><div class="muted">請先在「老闆 APP」開一張報價單，再按清單裡的「模擬客人打開」。</div><button class="btn" id="goA">回老闆 APP</button></section>'; $('goA').onclick=function(){setView('app')}; return; }
  if(isExpired(q)){ APP.innerHTML='<section><h1>此報價單已過期</h1><div class="muted">報價單時效為 3 天，超過會重新報價。請在 LINE 聯絡我們，我們再幫您重新報價。</div></section>'; return; }
- var done=q.status==='已確認', need=q.total>CURLIM;
+ var done=q.status==='已確認', range=q.totalHi>q.total, need=(range?q.totalHi:q.total)>CURLIM;
  var h='<section style="background:#1F3A5F;color:#fff;margin:0;border-radius:0"><div style="display:flex;align-items:center;gap:10px"><img src="images/logo.png" alt="搬家專車 LOGO" width="44" height="44" style="border-radius:8px;background:#fff"><div style="color:#F2B705;font-size:16px;font-weight:700">搬家專車</div></div><h1 style="color:#fff">正式報價單</h1><div style="font-size:13px;opacity:.85">'+(q.no?'單號 '+esc(q.no):'')+(DEMO?'（範例資料）':'')+'</div></section>';
  h+='<section><h2>搬家資料</h2><div class="box"><b>'+esc(q.name)+'</b><br>'+esc(q.date)+'<br>舊址：'+esc(q.from)+'<br>新址：'+esc(q.to)+'</div></section>';
- h+='<section><h2>服務項目</h2>'+q.items.map(function(i){return '<div class="row" style="align-items:flex-start"><span style="color:#15803D;font-weight:700">✓</span><div style="flex:1">'+esc(i.name)+(i.sub?'<div class="muted">'+esc(i.sub)+'</div>':'')+'</div><b style="white-space:nowrap">'+fm(i.amt)+'</b></div>'}).join('');
+ h+='<section><h2>服務項目</h2>'+q.items.map(function(i){return '<div class="row" style="align-items:flex-start"><span style="color:#15803D;font-weight:700">✓</span><div style="flex:1">'+esc(i.name)+(i.sub?'<div class="muted">'+esc(i.sub)+'</div>':'')+lineHtml(i)+'</div><b style="white-space:nowrap">'+fr(i.amt,i.amtHi||0)+'</b></div>'}).join('');
+ if(range) h+='<div class="box" style="background:#FEF9E7;color:#7A5B00">部分項目的金額會依<b>現場實際狀況</b>確認，所以先以區間表示；現場確認後，我們會先跟您說明最後金額，您同意才會執行。</div>';
  (q.boxes||[]).forEach(function(bx){ h+='<div class="box"><b style="color:#1F3A5F">'+bx.t+'</b><br>'+bx.h+'</div>'; });
  h+='</section>';
- h+='<section style="border:2px solid #F2B705">'+(q.disc?'<div class="sp"><span class="muted">小計</span><span>'+fm(q.sub)+'</span></div><div class="sp"><span class="muted">優惠折扣</span><span style="color:#B45309">－'+fm(q.disc)+'</span></div>':'')
- +'<div class="sp"><span class="muted">總價</span><span class="big">'+fm(q.total)+'</span></div><div style="height:1px;background:#E2E8F0"></div>'
- +'<div class="sp"><span class="muted">訂金（總金額的 10%）</span><b>'+fm(q.dep)+'</b></div><div class="sp"><span class="muted">付款方式</span><span>現金或轉帳</span></div><div class="muted">尾款完工後付清。</div></section>';
+ h+='<section style="border:2px solid #F2B705">'+(q.disc?'<div class="sp"><span class="muted">小計</span><span>'+fr(q.sub,q.subHi||0)+'</span></div><div class="sp"><span class="muted">優惠折扣</span><span style="color:#B45309">－'+fm(q.disc)+'</span></div>':'')
+ +'<div class="sp"><span class="muted">總價'+(range?'（預估）':'')+'</span><span class="big"'+(range?' style="font-size:22px"':'')+'>'+fr(q.total,q.totalHi||0)+'</span></div><div style="height:1px;background:#E2E8F0"></div>'
+ +'<div class="sp"><span class="muted">訂金（總金額的 10%'+(range?'，以最低價計':'')+'）</span><b>'+fm(q.dep)+'</b></div><div class="sp"><span class="muted">付款方式</span><span>現金或轉帳</span></div><div class="muted">尾款完工後付清。</div></section>';
  h+='<section><h2>📌 可能產生的額外費用</h2><div class="box">'+EXTRAS.map(function(t){return '・'+esc(t)}).join('<br>')+'</div><div class="muted">'+esc(EXTRAS_NOTE)+'</div></section>';
  if(q.note) h+='<section><h2>老闆給您的備註</h2><div class="box">'+esc(q.note)+'</div></section>';
  if(done){
@@ -141,7 +146,7 @@ function initSig(){
 function clearSig(){ var c=$('sig'); ctx.clearRect(0,0,c.width,c.height); sigDrawn=false; }
 function copyQuote(q){
  var t='【正式報價單】'+q.id+'\n客人：'+q.name+'\n日期：'+q.date+'\n舊址：'+q.from+'\n新址：'+q.to+'\n\n服務項目：\n'
- +q.items.map(function(i){return '・'+i.name+'　'+fm(i.amt)}).join('\n')+'\n'+(q.disc?'優惠折扣：－'+fm(q.disc)+'\n':'')+'\n總價：'+fm(q.total)+'\n訂金：'+fm(q.dep)+'\n付款：現金或轉帳，尾款完工後付清\n\n可能產生的額外費用：\n'+EXTRAS.map(function(t){return '・'+t}).join('\n')+'\n'+EXTRAS_NOTE+'\n\n注意事項：\n'+NOTICE.map(function(x,i){return (i+1)+'. '+x}).join('\n')+'\n\n報價單時效 3 天，超過將重新報價。\n\n狀態：'+q.status;
+ +q.items.map(function(i){return '・'+i.name+'　'+fr(i.amt,i.amtHi||0)+lineText(i)}).join('\n')+'\n'+(q.disc?'優惠折扣：－'+fm(q.disc)+'\n':'')+'\n總價：'+fr(q.total,q.totalHi||0)+(q.totalHi>q.total?'（預估區間，實際金額依現場確認）':'')+'\n訂金：'+fm(q.dep)+(q.totalHi>q.total?'（以最低價計）':'')+'\n付款：現金或轉帳，尾款完工後付清\n\n可能產生的額外費用：\n'+EXTRAS.map(function(t){return '・'+t}).join('\n')+'\n'+EXTRAS_NOTE+'\n\n注意事項：\n'+NOTICE.map(function(x,i){return (i+1)+'. '+x}).join('\n')+'\n\n報價單時效 3 天，超過將重新報價。\n\n狀態：'+q.status;
  var m=$('cmsg');
  try{ navigator.clipboard.writeText(t).then(function(){m.textContent='已複製，可貼到記事本或 LINE 留底。'},function(){m.textContent='這裡無法複製，請改用上面的「下載留底」。'}); }catch(e){ m.textContent='這裡無法複製，請改用上面的「下載留底」。'; }
 }
