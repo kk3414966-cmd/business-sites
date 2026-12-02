@@ -58,7 +58,7 @@
   /* =========================================================
      分頁
      ========================================================= */
-  const VIEWS = ['home', 'quote', 'gallery', 'used'];
+  const VIEWS = ['home', 'quote', 'gallery', 'used', 'about'];
   function go(v, keepScroll) {
     if (v === 'clear') { v = 'quote'; setTimeout(() => pickSvc('haul')); }
     if (!VIEWS.includes(v)) v = 'home';
@@ -104,6 +104,7 @@
       for (const k of ['videos', 'cases', 'reviews', 'used']) if (Array.isArray(c[k])) S[k] = c[k];
       if (c.catOverride) S.catOverride = c.catOverride;
       if (c.hero) S.hero = c.hero;
+      if (c.about && typeof c.about === 'object') S.about = c.about;
       fromCms = true;
       renderContent();
     } catch (e) { /* 還沒有後台內容，先用示範內容 */ }
@@ -139,9 +140,24 @@
     } catch (e) { /* 連不到粉專就用原本的 */ }
   }
 
+  // 關於我們：後台（記帳 App → 編輯官網內容）有填就用後台的，沒填就維持網頁上的預設內容
+  function renderAbout() {
+    const A = S.about; if (!A) return;
+    if (A.photo) { const im = $('#aboutImg'); im.src = pic(A.photo); im.removeAttribute('width'); im.removeAttribute('height'); }
+    if (A.hi) $('#aboutHi').textContent = A.hi;
+    if (A.text) $('#aboutText').innerHTML = String(A.text).split(/\n\s*\n|\n/).filter(t => t.trim()).map(t => `<p>${esc(t.trim())}</p>`).join('');
+    const pts = Array.isArray(A.points) ? A.points : String(A.points || '').split('\n');
+    const clean = pts.map(t => String(t).trim()).filter(Boolean);
+    if (Array.isArray(A.points) || A.points) {
+      $('#aboutPts').innerHTML = clean.map(t => `<li>${esc(t)}</li>`).join('');
+      $('#aboutPts').classList.toggle('hide', !clean.length);
+    }
+  }
+
   function renderContent() {
     const demoBadge = fromCms ? '' : '<span class="badge">示範</span>';
     if (S.hero) $('.hero-img').style.backgroundImage = `url("${pic(S.hero)}")`;
+    renderAbout();
     // 手機版：依主圖本身的長寬比顯示，橫幅上的字才不會被左右裁掉
     const reelsHTML = list => list.map(v => {
       const inner = `<img src="${esc(pic(v.img))}" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>${demoBadge}<span class="cap">${esc(v.title)}</span>`;

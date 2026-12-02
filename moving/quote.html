@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>正式報價單｜搬家專車</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 
@@ -15,9 +17,9 @@ body{margin:0;font-family:'Noto Sans TC',system-ui,sans-serif;background:#EEF1F5
 
 
 
-.banner{background:#FEF9E7;color:#7A5B00;font-size:12px;line-height:1.6;padding:8px 14px}
+.banner{background:#FFF3D1;color:#7A5B00;font-size:12px;line-height:1.6;padding:8px 14px}
 section{background:#fff;border-radius:14px;margin:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
-h1{margin:0;font-size:20px;color:#1F3A5F} h2{margin:0;font-size:15px;color:#1F3A5F}
+h1{margin:0;font-size:20px;color:#0F2747} h2{margin:0;font-size:15px;color:#0F2747}
 label{font-size:13px;color:#64748B}
 input,textarea{width:100%;min-height:44px;border:1px solid #CBD5E1;border-radius:10px;padding:0 12px;font:inherit;font-size:16px;background:#fff}
 textarea{padding:10px 12px;min-height:70px}
@@ -25,14 +27,14 @@ textarea{padding:10px 12px;min-height:70px}
 .row input{text-align:right}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #CBD5E1;background:#fff;color:#334155;font:inherit;font-size:14px}
-.chip.on{background:#1F3A5F;border:2px solid #1F3A5F;color:#fff}
-.btn{min-height:50px;border:0;border-radius:12px;background:#1F3A5F;color:#fff;font:inherit;font-size:16px;font-weight:700;width:100%}
+.chip.on{background:#0F2747;border:2px solid #0F2747;color:#fff}
+.btn{min-height:50px;border:0;border-radius:12px;background:#0F2747;color:#fff;font:inherit;font-size:16px;font-weight:700;width:100%}
 .btn:disabled{background:#94A3B8}
-.btn.sec{background:#fff;color:#1F3A5F;border:2px solid #1F3A5F}
+.btn.sec{background:#fff;color:#0F2747;border:2px solid #0F2747}
 .btn.sm{min-height:44px;font-size:14px;width:auto;padding:0 14px}
 .muted{color:#64748B;font-size:13px;line-height:1.6}
 .sp{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.big{font-size:30px;font-weight:700;color:#1F3A5F}
+.big{font-size:30px;font-weight:700;color:#0F2747}
 .box{background:#F8FAFC;border-radius:10px;padding:12px;font-size:13px;line-height:1.7;color:#334155}
 .scroll{max-height:200px;overflow:auto;border:1px solid #E2E8F0;border-radius:10px;padding:12px;font-size:13px;line-height:1.8;color:#334155}
 .pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700}
@@ -88,13 +90,13 @@ function renderCust(){
  if(!q){ APP.innerHTML='<section><h2>客人畫面</h2><div class="muted">請先在「老闆 APP」開一張報價單，再按清單裡的「模擬客人打開」。</div><button class="btn" id="goA">回老闆 APP</button></section>'; $('goA').onclick=function(){setView('app')}; return; }
  if(isExpired(q)){ APP.innerHTML='<section><h1>此報價單已過期</h1><div class="muted">報價單時效為 3 天，超過會重新報價。請在 LINE 聯絡我們，我們再幫您重新報價。</div></section>'; return; }
  var done=q.status==='已確認', range=q.totalHi>q.total, need=(range?q.totalHi:q.total)>CURLIM;
- var h='<section style="background:#1F3A5F;color:#fff;margin:0;border-radius:0"><div style="display:flex;align-items:center;gap:10px"><img src="images/logo.png" alt="搬家專車 LOGO" width="44" height="44" style="border-radius:8px;background:#fff"><div style="color:#F2B705;font-size:16px;font-weight:700">搬家專車</div></div><h1 style="color:#fff">正式報價單</h1><div style="font-size:13px;opacity:.85">'+(q.no?'單號 '+esc(q.no):'')+(DEMO?'（範例資料）':'')+'</div></section>';
+ var h='<section style="background:#0F2747;color:#fff;margin:0;border-radius:0"><div style="display:flex;align-items:center"><img src="images/brand/logo-h-reversed.svg" alt="搬家專車" height="52" style="height:52px;width:auto;display:block"></div><h1 style="color:#fff">正式報價單</h1><div style="font-size:13px;opacity:.85">'+(q.no?'單號 '+esc(q.no):'')+(DEMO?'（範例資料）':'')+'</div></section>';
  h+='<section><h2>搬家資料</h2><div class="box"><b>'+esc(q.name)+'</b><br>'+esc(q.date)+'<br>舊址：'+esc(q.from)+'<br>新址：'+esc(q.to)+'</div></section>';
  h+='<section><h2>服務項目</h2>'+q.items.map(function(i){return '<div class="row" style="align-items:flex-start"><span style="color:#15803D;font-weight:700">✓</span><div style="flex:1">'+esc(i.name)+(i.sub?'<div class="muted">'+esc(i.sub)+'</div>':'')+lineHtml(i)+'</div><b style="white-space:nowrap">'+fr(i.amt,i.amtHi||0)+'</b></div>'}).join('');
- if(range) h+='<div class="box" style="background:#FEF9E7;color:#7A5B00">部分項目的金額會依<b>現場實際狀況</b>確認，所以先以區間表示；現場確認後，我們會先跟您說明最後金額，您同意才會執行。</div>';
- (q.boxes||[]).forEach(function(bx){ h+='<div class="box"><b style="color:#1F3A5F">'+bx.t+'</b><br>'+bx.h+'</div>'; });
+ if(range) h+='<div class="box" style="background:#FFF3D1;color:#7A5B00">部分項目的金額會依<b>現場實際狀況</b>確認，所以先以區間表示；現場確認後，我們會先跟您說明最後金額，您同意才會執行。</div>';
+ (q.boxes||[]).forEach(function(bx){ h+='<div class="box"><b style="color:#0F2747">'+bx.t+'</b><br>'+bx.h+'</div>'; });
  h+='</section>';
- h+='<section style="border:2px solid #F2B705">'+(q.disc?'<div class="sp"><span class="muted">小計</span><span>'+fr(q.sub,q.subHi||0)+'</span></div><div class="sp"><span class="muted">優惠折扣</span><span style="color:#B45309">－'+fm(q.disc)+'</span></div>':'')
+ h+='<section style="border:2px solid #F4B324">'+(q.disc?'<div class="sp"><span class="muted">小計</span><span>'+fr(q.sub,q.subHi||0)+'</span></div><div class="sp"><span class="muted">優惠折扣</span><span style="color:#B45309">－'+fm(q.disc)+'</span></div>':'')
  +'<div class="sp"><span class="muted">總價'+(range?'（預估）':'')+'</span><span class="big"'+(range?' style="font-size:22px"':'')+'>'+fr(q.total,q.totalHi||0)+'</span></div><div style="height:1px;background:#E2E8F0"></div>'
  +'<div class="sp"><span class="muted">訂金（總金額的 10%'+(range?'，以最低價計':'')+'）</span><b>'+fm(q.dep)+'</b></div><div class="sp"><span class="muted">付款方式</span><span>現金或轉帳</span></div><div class="muted">尾款完工後付清。</div></section>';
  h+='<section><h2>📌 可能產生的額外費用</h2><div class="box">'+EXTRAS.map(function(t){return '・'+esc(t)}).join('<br>')+'</div><div class="muted">'+esc(EXTRAS_NOTE)+'</div></section>';
@@ -105,7 +107,7 @@ function renderCust(){
   +(q.custNote?'<div class="box">您的備註：'+esc(q.custNote)+'</div>':'')
   +'<button class="btn sec noprint" id="prt">下載留底（存成 PDF）</button><button class="btn sec noprint" id="copy">複製報價單文字</button><div class="muted" id="cmsg"></div></section>';
   var pp=q.pay||{};
-  h+='<section style="border:2px solid #1F3A5F"><h2>付款資訊</h2><div class="muted">請先轉帳訂金，我們收到後會跟您聯絡確認。</div><div class="sp"><span class="muted">訂金（總金額的 10%）</span><span class="big" style="font-size:26px">'+fm(q.dep)+'</span></div>'
+  h+='<section style="border:2px solid #0F2747"><h2>付款資訊</h2><div class="muted">請先轉帳訂金，我們收到後會跟您聯絡確認。</div><div class="sp"><span class="muted">訂金（總金額的 10%）</span><span class="big" style="font-size:26px">'+fm(q.dep)+'</span></div>'
   +(pp.acct?'<div class="box"><b>'+esc(pp.bank)+'</b><br>帳號：<b id="acctTxt">'+esc(pp.acct)+'</b><br>戶名：'+esc(pp.holder)+'</div><button class="btn sm sec" id="copyAcct">複製帳號</button><div class="muted" id="amsg"></div><div class="box" style="margin-top:8px"><b>匯款後</b>，再麻煩您<b>截圖傳 LINE 告訴我們一聲</b>，我們收到後會跟您確認，謝謝！</div>':'<div class="box hint">老闆還沒設定收款帳號（請先在老闆 APP 清單最上面填）。</div>')
   +'<div class="muted">尾款在完工後付清，現金或轉帳都可以。</div></section>';
   h+=footHtml(q); APP.innerHTML=h; $('copy').onclick=function(){copyQuote(q)}; if($('prt')) $('prt').onclick=function(){ try{window.print()}catch(e){} };
@@ -137,7 +139,7 @@ function renderCust(){
 var ctx=null, drawing=false;
 function initSig(){
  var c=$('sig'), r=c.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
- c.width=r.width*dpr; c.height=r.height*dpr; ctx=c.getContext('2d'); ctx.scale(dpr,dpr); ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.strokeStyle='#1F3A5F';
+ c.width=r.width*dpr; c.height=r.height*dpr; ctx=c.getContext('2d'); ctx.scale(dpr,dpr); ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.strokeStyle='#0F2747';
  function pos(e){var b=c.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top}}
  c.onpointerdown=function(e){ if(!checked)return; drawing=true; var p=pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); c.setPointerCapture(e.pointerId); };
  c.onpointermove=function(e){ if(!drawing)return; var p=pos(e); ctx.lineTo(p.x,p.y); ctx.stroke(); sigDrawn=true; };
