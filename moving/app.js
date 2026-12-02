@@ -197,7 +197,8 @@
       `<a class="btn btn-n f-more" href="#gallery" data-go="gallery">看更多搬家實錄 →</a>`;
 
     $('#reviewSec').classList.toggle('hide', !S.reviews.length);
-    $('#reviews').innerHTML = S.reviews.map(r => `<blockquote><div class="stars" aria-label="5 顆星">★★★★★</div><p>${esc(r.text)}</p><cite>${esc(r.name)}・Google 評論</cite></blockquote>`).join('');
+    // 每則評論都能點去 Google 看原文（有個別評論網址就用它，沒有就開 Google 地圖的評論頁）
+    $('#reviews').innerHTML = S.reviews.map(r => `<blockquote><div class="stars" aria-label="5 顆星">★★★★★</div><p>${esc(r.text)}</p><cite>${esc(r.name)}・<a class="rev-src" href="${esc(r.url || B.googleMapsUrl || '')}" target="_blank" rel="noopener">在 Google 看原文</a></cite></blockquote>`).join('');
 
     // 二手家具：還沒賣掉的排前面；全部賣完就顯示「已銷售完畢」
     const onSale = S.used.filter(u => !u.sold);

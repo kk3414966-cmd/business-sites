@@ -422,3 +422,20 @@ a.tel{color:inherit;text-decoration:underline;text-underline-offset:3px;font-wei
 .me-pts{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px}
 .me-pts li{font-weight:700}
 .me-pts li::before{content:"✓ ";color:var(--yellow)}
+
+/* ===== 2026-12-02 去 AI 味：實拍照片、少裝飾 ===== */
+.hero-note{margin:0 0 18px;font-size:15px;font-weight:700;color:#dbe4f0}
+/* 一條龍四格放現場照片 */
+.flow.photo li{flex-direction:column;padding:0;overflow:hidden;gap:0;position:relative}
+.flow.photo li img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.flow.photo li b{position:absolute;left:10px;top:10px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.flow.photo li span{padding:10px 12px 12px}
+.flow.photo li.nophoto{justify-content:center;background:var(--navy);border-color:var(--navy);color:var(--white);min-height:160px}
+.flow.photo li.nophoto b{position:static;margin:16px 12px 0;background:var(--yellow);color:var(--ink)}
+.flow.photo li.nophoto span{font-size:18px}
+.flow.photo li.nophoto small{color:#dbe4f0;font-size:14px}
+/* 黃色服務列：只留文字，不放小圖示 */
+.belt svg{display:none}
+.belt span{font-weight:700}
+/* 評論原文連結 */
+.rev cite a.rev-src{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
