@@ -4,7 +4,7 @@
   --ink:#16202e; --muted:#5b6575; --line:#dfe4ec; --paper:#f6f8fb; --white:#ffffff;
   --line-green:#06c755; --warn:#b4472f; --ok:#1d7a4a; --few:#f4b324; --full:#c3cad5;
   --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-  --f-num:"Barlow Condensed","Noto Sans TC",sans-serif;
+  --f-num:"BanjiaRound","Noto Sans TC",sans-serif;
   --r:16px;
   color-scheme:light;
 }
@@ -389,13 +389,9 @@ footer b{color:var(--white)}
 .reel img{position:relative;object-fit:contain;background:transparent}
 
 /* ===== 2026-12 新 LOGO：標籤貨車 ===== */
-@font-face{font-family:"BanjiaRound";src:url(fonts/brand-round-subset.woff?v=2) format("woff");font-display:swap}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.hero h1,.sec-head h2,.roof{font-family:"BanjiaRound","Noto Sans TC",system-ui,sans-serif}
-.hero h1{font-weight:400;letter-spacing:1px}
-.sec-head h2{font-weight:400}
 /* 主視覺標籤做成一段黃膠帶：兩端鋸齒、微微斜貼 */
-.roof{border-radius:0;padding:5px 18px;letter-spacing:3px;transform:rotate(-2deg);transform-origin:left center;
+.roof{border-radius:0;padding:5px 18px;letter-spacing:1px;transform:rotate(-2deg);transform-origin:left center;
   clip-path:polygon(0 0,100% 0,calc(100% - 5px) 25%,100% 50%,calc(100% - 5px) 75%,100% 100%,0 100%,5px 75%,0 50%,5px 25%)}
 /* 主視覺照片：電腦版左文右圖，整台車完整露出；手機版對準車廂 */
 .hero-img{background-position:28% 50%}
@@ -439,3 +435,16 @@ a.tel{color:inherit;text-decoration:underline;text-underline-offset:3px;font-wei
 .belt span{font-weight:700}
 /* 評論原文連結 */
 .rev cite a.rev-src{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
+
+/* ===== 字體規則（12/2 老闆：喜歡粉圓體，但不要混）=====
+   粉圓體 BanjiaRound：所有標題、按鈕、分頁、數字（價格、電話）
+   黑體 Noto Sans TC：內文段落，以及會變動的文字（粉專同步的影片標題、客人評論）
+   粉圓體只有一種粗細，套用的地方一律 font-weight:400，避免瀏覽器硬加粗變形。
+   新增標題／按鈕文字後，要跑 tools/make_font_subset.py 重做字型子集。 */
+@font-face{font-family:"BanjiaRound";src:url(fonts/brand-round-subset.woff?v=3) format("woff");font-display:swap}
+:root{--f-head:"BanjiaRound","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+h1,h2,h3,h4,.roof,.btn,button,.tabs a,.logo b,.me-hi,.flow li>span,.route,.num,.hero-note,.g-title,.card h3,.qc-head h3,.qc-price .lbl,.steps li span,button b,.btn b,.quick button b,.cal-grid button,.bi .qty output,.vol-head b,.qc-price .big,.belt span,footer b,.me-pts li,.chips label span,.chips label b,.chips button.add,summary{font-family:var(--f-head)!important;font-weight:400!important}
+.hero h1{letter-spacing:1px}
+/* 這些是內文或會變動的文字，維持黑體 */
+.flow li small,button small,.btn small,.chips label small,.f-cap,.rev p,.rev cite,.me-txt p,.cal-grid button small{font-family:var(--f-body)!important}
+.f-cap{font-weight:700!important}
