@@ -68,7 +68,7 @@ function fmtAt(t){ try{ return new Date(t).toLocaleString('zh-TW'); }catch(e){ r
 var NOTICE = [
  '現場物品數量、樓層、電梯、搬運距離和報價不同時，我們會先跟您說明，您同意後才調整；沒有同意不會加價。',
  '日期與時間確認後，我們會保留這個時段。',
- '訂金為總金額的 10%，確認後支付；其餘在完工後以現金或轉帳付清。',
+ '訂金金額以報價單為準，確認後支付；其餘在完工後以現金或轉帳付清。',
  '搬家日三天前取消，訂金全額退還；三天內取消，會扣除已安排的人力費用（金額會先跟您說明）。',
  '搬運中如有物品損壞，我們會當場跟您確認、說明並協商處理。',
  '易碎、貴重物品請自行收好或事先告知。',
@@ -98,7 +98,7 @@ function renderCust(){
  h+='</section>';
  h+='<section style="border:2px solid #F4B324">'+(q.disc?'<div class="sp"><span class="muted">小計</span><span>'+fr(q.sub,q.subHi||0)+'</span></div><div class="sp"><span class="muted">優惠折扣</span><span style="color:#B45309">－'+fm(q.disc)+'</span></div>':'')
  +'<div class="sp"><span class="muted">總價'+(range?'（預估）':'')+'</span><span class="big"'+(range?' style="font-size:22px"':'')+'>'+fr(q.total,q.totalHi||0)+'</span></div><div style="height:1px;background:#E2E8F0"></div>'
- +'<div class="sp"><span class="muted">訂金（總金額的 10%'+(range?'，以最低價計':'')+'）</span><b>'+fm(q.dep)+'</b></div><div class="sp"><span class="muted">付款方式</span><span>現金或轉帳</span></div><div class="muted">尾款完工後付清。</div></section>';
+ +'<div class="sp"><span class="muted">訂金'+(range?'（以最低價計）':'')+'</span><b>'+fm(q.dep)+'</b></div>'+(range?'':'<div class="sp"><span class="muted">尾款（完工後付清）</span><b>'+fm(q.total-q.dep)+'</b></div>')+'<div class="sp"><span class="muted">付款方式</span><span>現金或轉帳</span></div><div class="muted">尾款完工後付清。</div></section>';
  h+='<section><h2>📌 可能產生的額外費用</h2><div class="box">'+EXTRAS.map(function(t){return '・'+esc(t)}).join('<br>')+'</div><div class="muted">'+esc(EXTRAS_NOTE)+'</div></section>';
  if(q.note) h+='<section><h2>老闆給您的備註</h2><div class="box">'+esc(q.note)+'</div></section>';
  if(done){
@@ -107,7 +107,7 @@ function renderCust(){
   +(q.custNote?'<div class="box">您的備註：'+esc(q.custNote)+'</div>':'')
   +'<button class="btn sec noprint" id="prt">下載留底（存成 PDF）</button><button class="btn sec noprint" id="copy">複製報價單文字</button><div class="muted" id="cmsg"></div></section>';
   var pp=q.pay||{};
-  h+='<section style="border:2px solid #0F2747"><h2>付款資訊</h2><div class="muted">請先轉帳訂金，我們收到後會跟您聯絡確認。</div><div class="sp"><span class="muted">訂金（總金額的 10%）</span><span class="big" style="font-size:26px">'+fm(q.dep)+'</span></div>'
+  h+='<section style="border:2px solid #0F2747"><h2>付款資訊</h2><div class="muted">請先轉帳訂金，我們收到後會跟您聯絡確認。</div><div class="sp"><span class="muted">訂金</span><span class="big" style="font-size:26px">'+fm(q.dep)+'</span></div>'
   +(pp.acct?'<div class="box"><b>'+esc(pp.bank)+'</b><br>帳號：<b id="acctTxt">'+esc(pp.acct)+'</b><br>戶名：'+esc(pp.holder)+'</div><button class="btn sm sec" id="copyAcct">複製帳號</button><div class="muted" id="amsg"></div><div class="box" style="margin-top:8px"><b>匯款後</b>，再麻煩您<b>截圖傳 LINE 告訴我們一聲</b>，我們收到後會跟您確認，謝謝！</div>':'<div class="box hint">老闆還沒設定收款帳號（請先在老闆 APP 清單最上面填）。</div>')
   +'<div class="muted">尾款在完工後付清，現金或轉帳都可以。</div></section>';
   h+=footHtml(q); APP.innerHTML=h; $('copy').onclick=function(){copyQuote(q)}; if($('prt')) $('prt').onclick=function(){ try{window.print()}catch(e){} };
@@ -175,7 +175,7 @@ async function load(){
 function demoQuote(){
   return {id:'demo',no:'Q-DEMO-01',name:'王小姐（範例）',date:'11/20（五）上午 9:00',from:'台中市北屯區○○路 5 樓（無電梯）',to:'台中市西屯區○○路 12 樓（有電梯）',
    items:[{name:'搬運',sub:'每車 NT$ 7,000 × 預估 2 車（實際車趟數當天看現場確認）',amt:14000},{name:'打包',sub:'NT$ 3,000／2 小時，超過每小時 1,500',amt:3000},{name:'清運',sub:'',amt:2800}],
-   sub:19800,disc:800,total:19000,dep:1900,note:'電梯已預約',status:'未確認',pay:{bank:'（範例）○○銀行',acct:'0000-0000-0000',holder:'範例戶名'},
+   sub:19800,disc:800,total:19000,dep:2000,note:'電梯已預約',status:'未確認',pay:{bank:'（範例）○○銀行',acct:'0000-0000-0000',holder:'範例戶名'},
    boxes:[{t:'代客包裝',h:'NT$ 3,000／2 小時；超過時間每小時 NT$ 1,500。<br>・不用事先準備包材，我們自備包材到府'}]};
 }
 load();
