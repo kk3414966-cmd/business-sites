@@ -448,3 +448,11 @@ h1,h2,h3,h4,.roof,.btn,button,.tabs a,.logo b,.me-hi,.flow li>span,.route,.num,.
 /* 這些是內文或會變動的文字，維持黑體 */
 .flow li small,button small,.btn small,.chips label small,.f-cap,.rev p,.rev cite,.me-txt p,.cal-grid button small{font-family:var(--f-body)!important}
 .f-cap{font-weight:700!important}
+/* 小動態 20261223 */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.rv.rv-in{opacity:1;transform:none}
+.btn,.quick button,.chips button{transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+.btn:active,.quick button:active,.chips button:active{transform:scale(.95)}
+@media (hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(15,39,71,.18)}.btn:active{transform:scale(.95)}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}.btn,.btn:active,.btn:hover{transform:none!important;transition:none!important}}
+.cnt{font-variant-numeric:tabular-nums}
